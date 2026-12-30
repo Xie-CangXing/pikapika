@@ -137,16 +137,38 @@ class Method {
     return rust_auth.punchIn();
   }
 
-  Future<RemoteImageData> remoteImageData(String fileServer, String path) {
-    return rust_comic.remoteImageData(fileServer: fileServer, path: path);
+  Future<RemoteImageData> remoteImageData(String fileServer, String path, {bool process = false, String reading = ''}) {
+    return rust_comic.remoteImageData(fileServer: fileServer, path: path, process: process, reading: reading);
+  }
+
+  /// 一页最先显示的图：处理过的直接返回结果，否则只取原图。
+  Future<PageSource> readerPageSource(ReaderPageRef page, {String reading = ''}) {
+    return rust_comic.readerPageSource(page: page, reading: reading);
+  }
+
+  /// 原图已经显示后超分或加工，返回要显示的文件。
+  Future<String> readerPageProcess(ReaderPageRef page, {String reading = ''}) {
+    return rust_comic.readerPageProcess(page: page, reading: reading);
+  }
+
+  Future<String> translateRemoteImage(String fileServer, String path, {String reading = ''}) {
+    return rust_comic.translateRemoteImage(fileServer: fileServer, path: path, reading: reading);
   }
 
   Future<void> remoteImagePreload(String fileServer, String path) {
     return rust_comic.remoteImagePreload(fileServer: fileServer, path: path);
   }
 
-  Future<String> downloadImagePath(String path) {
-    return rust_comic.downloadImagePath(path: path);
+  Future<String> downloadImagePath(String path, {bool process = false, String reading = ''}) {
+    return rust_comic.downloadImagePath(path: path, process: process, reading: reading);
+  }
+
+  Future<String> translateDownloadImage(String path, {String reading = ''}) {
+    return rust_comic.translateDownloadImage(path: path, reading: reading);
+  }
+
+  void endReading(String reading) {
+    rust_comic.endReading(reading: reading);
   }
 
   Future<List<Category>> categories() {
@@ -616,8 +638,12 @@ class Method {
     return rust_pkz.pkzInfo(pkzPath: pkzPath);
   }
 
-  Future<Uint8List> loadPkzFile(String pkzPath, String path) {
-    return rust_pkz.loadPkzFile(pkzPath: pkzPath, path: path);
+  Future<Uint8List> loadPkzFile(String pkzPath, String path, {bool process = false, String reading = ''}) {
+    return rust_pkz.loadPkzFile(pkzPath: pkzPath, path: path, process: process, reading: reading);
+  }
+
+  Future<String> translatePkzFile(String pkzPath, String path, {String reading = ''}) {
+    return rust_pkz.translatePkzFile(pkzPath: pkzPath, path: path, reading: reading);
   }
 
   Future<List<PkzComicViewLog>> pkzComicViewLogs(String fileName, String comicId) {
